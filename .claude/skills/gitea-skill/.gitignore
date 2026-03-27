@@ -1,0 +1,6 @@
+# Credentials (never commit)
+.env
+
+# Keep example for reference
+!.env.example
+.DS_Store

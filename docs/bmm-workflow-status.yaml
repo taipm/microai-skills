@@ -1,0 +1,105 @@
+# Workflow Status - BMad Method
+# This tracks progress through BMM methodology Analysis, Planning, and Solutioning phases.
+# Implementation phase is tracked separately in sprint-status.yaml
+
+# STATUS DEFINITIONS:
+# ==================
+# Initial Status (before completion):
+#   - required: Must be completed to progress
+#   - optional: Can be completed but not required
+#   - recommended: Strongly suggested but not required
+#   - conditional: Required only if certain conditions met (e.g., if_has_ui)
+#
+# Completion Status:
+#   - {file-path}: File created/found (e.g., "docs/product-brief.md")
+#   - skipped: Optional/conditional workflow that was skipped
+
+generated: "2025-12-09"
+project: "microai-skills"
+project_type: "Phát triển thêm Claude Code skills mới"
+selected_track: "method"
+field_type: "brownfield"
+workflow_path: "method-brownfield.yaml"
+
+workflow_status:
+  # Prerequisites (Brownfield only)
+  prerequisite:
+    - id: "document-project"
+      name: "Document Project"
+      agent: "analyst"
+      command: "/bmad:bmm:workflows:document-project"
+      status: "docs/index.md"
+      purpose: "Understand existing codebase before planning"
+
+  # Phase 0: Discovery (Optional)
+  phase_0_discovery:
+    - id: "brainstorm-project"
+      name: "Brainstorm Project"
+      agent: "analyst"
+      command: "/bmad:core:workflows:brainstorming-session"
+      status: "skipped"
+      note: "User did not select"
+
+    - id: "research"
+      name: "Research"
+      agent: "analyst"
+      command: "/bmad:bmm:workflows:research"
+      status: "docs/analysis/research/technical-claude-code-skill-development-research-2025-12-09.md"
+      note: "Completed - Technical research về Claude Code skills architecture, best practices, implementation patterns"
+
+  # Phase 1: Planning
+  phase_1_planning:
+    - id: "create-prd"
+      name: "Create PRD"
+      agent: "pm"
+      command: "/bmad:bmm:workflows:create-prd"
+      status: "required"
+      output: "PRD focused on new skills/features"
+
+    - id: "create-ux-design"
+      name: "Create UX Design"
+      agent: "ux-designer"
+      command: "/bmad:bmm:workflows:create-ux-design"
+      status: "conditional"
+      condition: "if_has_ui"
+      note: "Skills typically don't have UI, may skip"
+
+  # Phase 2: Solutioning
+  phase_2_solutioning:
+    - id: "create-architecture"
+      name: "Create Architecture"
+      agent: "architect"
+      command: "/bmad:bmm:workflows:create-architecture"
+      status: "recommended"
+      output: "Integration architecture - solution design"
+      note: "HIGHLY RECOMMENDED for brownfield"
+
+    - id: "create-epics-and-stories"
+      name: "Create Epics & Stories"
+      agent: "pm"
+      command: "/bmad:bmm:workflows:create-epics-stories"
+      status: "required"
+      note: "Break down PRD into implementable work"
+
+    - id: "test-design"
+      name: "Test Design"
+      agent: "tea"
+      command: "/bmad:bmm:workflows:testarch-test-design"
+      status: "recommended"
+      output: "System-level testability review"
+
+    - id: "implementation-readiness"
+      name: "Implementation Readiness Check"
+      agent: "architect"
+      command: "/bmad:bmm:workflows:check-implementation-readiness"
+      status: "required"
+      note: "Gate check before implementation"
+
+  # Phase 3: Implementation
+  phase_3_implementation:
+    - id: "sprint-planning"
+      name: "Sprint Planning"
+      agent: "sm"
+      command: "/bmad:bmm:workflows:sprint-planning"
+      status: "required"
+      note: "Creates sprint-status.yaml for tracking"
